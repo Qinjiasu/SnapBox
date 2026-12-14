@@ -1,0 +1,24 @@
+import SwiftUI
+import UIKit
+
+/// Wraps the address of a shortcut for `.sheet(item:)`.
+struct SafariTarget: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+/// A prepared file (the .mobileconfig) handed to the system share sheet.
+struct SharePayload: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: [url], applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}

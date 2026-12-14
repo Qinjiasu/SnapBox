@@ -1,0 +1,43 @@
+{
+  "identifier" : "B7F1C4D2",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "9123847701",
+      "localizations" : [
+        {
+          "description" : "解锁无限自定义轻应用、全部图标配色，以及本地生成 .mobileconfig 桌面图标文件",
+          "displayName" : "SnapBox Pro 终身版",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "Unlock unlimited shortcuts, the full icon palette and local .mobileconfig home-screen icon export",
+          "displayName" : "SnapBox Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.qgg.snapbox.pro.lifetime",
+      "referenceName" : "SnapBox Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

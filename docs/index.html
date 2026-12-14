@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapBox 轻应用盒</title>
+  <style>
+    :root { --ink:#241C14; --muted:#8C7A64; --amber:#EE7B1B; --line:#EADFCE; --paper:#FBF5EC; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.65; max-width:720px; margin:0 auto; padding:40px 20px 60px; color:var(--ink); background:var(--paper); }
+    h1 { font-size:27px; font-weight:800; margin:0 0 6px; letter-spacing:.3px; }
+    .sub { color:var(--muted); font-size:15px; margin:0 0 26px; }
+    .badge { display:inline-block; background:#FFE7C9; color:#8A4A05; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:14px; }
+    a.card { display:block; text-decoration:none; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px; color:var(--ink); }
+    a.card strong { display:block; font-size:17px; margin-bottom:4px; }
+    a.card span { font-size:14px; color:var(--muted); }
+    ul.features { padding-left:18px; font-size:14.5px; color:#3E3227; }
+    ul.features li { margin:6px 0; }
+    footer { margin-top:32px; font-size:13px; color:#A08D77; border-top:1px solid var(--line); padding-top:16px; }
+    footer a { color:var(--amber); text-decoration:none; font-weight:600; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#151210; color:#F6EEE2; --muted:#A08D77; --line:#332B23; }
+      a.card { background:#231E19; color:#F6EEE2; }
+      ul.features { color:#D8CBB9; }
+      .badge { background:#3A2A16; color:#FFC57D; }
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">iOS 17+ · 全本地 · 无内购陷阱</span>
+  <h1>SnapBox 轻应用盒</h1>
+  <p class="sub">把每天只打开一次的原生 App，换成一颗干净的网页图标。</p>
+
+  <ul class="features">
+    <li>收纳网站：预置 AI 工具、Web3 看板、行情与资讯，也可以自己加任意网址。</li>
+    <li>一键打开：Safari 视图内打开，登录状态与 Safari 共用，不重新做浏览器。</li>
+    <li>桌面图标：本机生成 <code>.mobileconfig</code>，主屏幕图标、名称、全屏都由你定。</li>
+    <li>零成本：不注册、不上传、不追踪，所有数据都存在这台手机上。</li>
+  </ul>
+
+  <a class="card" href="privacy-policy.html">
+    <strong>隐私政策</strong>
+    <span>SnapBox 处理（以及完全不处理）哪些数据</span>
+  </a>
+
+  <a class="card" href="support.html">
+    <strong>技术支持</strong>
+    <span>常见问题、安装描述文件、恢复购买与联系方式</span>
+  </a>
+
+  <footer>© 2026 SnapBox · <a href="https://x.com/Qgg1688">@Qgg1688</a> · <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a></footer>
+</body>
+</html>

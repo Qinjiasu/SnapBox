@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapBox 技术支持 · Support</title>
+  <style>
+    :root { --ink:#241C14; --muted:#8C7A64; --amber:#EE7B1B; --line:#EADFCE; --paper:#FBF5EC; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.7; max-width:720px; margin:0 auto; padding:40px 20px 60px; color:var(--ink); background:var(--paper); }
+    h1 { font-size:25px; font-weight:800; margin:0 0 4px; }
+    h2 { font-size:16px; font-weight:700; margin:26px 0 6px; }
+    .sub { color:var(--muted); font-size:14px; margin:0 0 8px; }
+    p, li { font-size:14.5px; }
+    ol, ul { padding-left:20px; }
+    li { margin:5px 0; }
+    a { color:var(--amber); text-decoration:none; font-weight:600; }
+    .box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:18px 0; }
+    code { background:#F0E5D4; border-radius:4px; padding:1px 4px; font-size:13px; }
+    footer { margin-top:36px; font-size:13px; color:#A08D77; border-top:1px solid var(--line); padding-top:16px; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#151210; color:#F6EEE2; --muted:#A08D77; --line:#332B23; }
+      .box { background:#231E19; }
+      code { background:#2C251E; }
+    }
+  </style>
+</head>
+<body>
+  <h1>SnapBox 技术支持</h1>
+  <p class="sub">轻应用收纳 · 桌面图标生成 · 买断解锁</p>
+
+  <div class="box">
+    <strong>最快的联系方式</strong><br>
+    邮件：<a href="mailto:gegesuiyuan@gmail.com?subject=SnapBox%20%E6%94%AF%E6%8C%81">gegesuiyuan@gmail.com</a>（我们通常 1–2 天内回复）<br>
+    X：<a href="https://x.com/Qgg1688">@Qgg1688</a>
+  </div>
+
+  <h2>免费版和 Pro 有什么区别？</h2>
+  <ul>
+    <li>免费版：可自定义 5 个轻应用，预置卡片随便用、随便改，无限次打开。</li>
+    <li>Pro（<strong>$0.99 一次买断，不订阅</strong>）：自定义数量不限、全部图标配色、生成 <code>.mobileconfig</code> 桌面图标，支持家人共享。</li>
+    <li>恢复购买：设置 › 购买 › 恢复购买，或打开 Pro 页面点「恢复购买」。</li>
+  </ul>
+
+  <h2>怎么把网站放到主屏幕？</h2>
+  <p><strong>方式一（免费）：</strong>在 SnapBox 里打开网站 → 点 Safari 视图底部的分享按钮 → 「加入主屏幕」 → 改名字 → 添加。</p>
+  <p><strong>方式二（Pro）：</strong>长按卡片 → 「生成桌面图标」→ 改名称、选全屏 → 生成并存储到「文件」→ 打开「文件」点该 <code>.mobileconfig</code> → 设置 › 已下载描述文件 › 安装。</p>
+
+  <h2>安装描述文件时提示「未签名」怎么办？</h2>
+  <p>这是正常的：文件由你的手机在本地生成，不会经过 Apple 服务器签名。确认来源是你自己的导出、内容是你要的网址后，继续点「安装」并输入锁屏密码即可。它只包含图标名称、网址、图标图片和全屏开关，不包含任何证书或 VPN 配置。</p>
+
+  <h2>怎么删除已经装到主屏幕的图标？</h2>
+  <ul>
+    <li>只想删图标：长按主屏幕图标 → 「移除书签」/「删除书签」。</li>
+    <li>彻底删除描述文件：设置 › 通用 › VPN与设备管理（旧系统为「描述文件」）→ 选中 SnapBox 的那一项 → 移除。</li>
+  </ul>
+
+  <h2>网站打不开或登录状态不对</h2>
+  <ul>
+    <li>SnapBox 用的是系统 Safari 视图，登录状态与 Safari 共用；如果 Safari 里也需要重新登录，那是网站自己的会话过期。</li>
+    <li>部分网站禁止在嵌入式浏览器里登录（例如某些银行、支付），请长按卡片选「在 Safari 中打开」。</li>
+    <li>网址请填完整形式，比如 <code>https://example.com</code>；只填<code>example.com</code>也可以，会自动补 https。</li>
+  </ul>
+
+  <h2>我的数据存在哪？换手机会丢吗？</h2>
+  <p>全部存在这台手机上。用 iCloud 备份或电脑备份整机迁移时会一起带走；单独卸载 SnapBox 会清空盒子。我们不设账号，也就无法在服务器上帮你找回。</p>
+
+  <h2>能不能加推送通知？</h2>
+  <p>网页快捷方式不支持系统推送。需要推送的聊天类 App，建议保留原生版本；SnapBox 更适合那些「每天看一次」的工具与看板。</p>
+
+  <footer>© 2026 SnapBox · <a href="index.html">返回首页</a> · <a href="privacy-policy.html">隐私政策</a></footer>
+</body>
+</html>
