@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct SymbolPickerGrid: View {
     @Binding var selection: String

@@ -1,5 +1,6 @@
 import SafariServices
 import SwiftUI
+import UIKit
 
 /// Opens a web app in Safari's own view controller: real cookies, real login,
 /// never a re-implemented browser.

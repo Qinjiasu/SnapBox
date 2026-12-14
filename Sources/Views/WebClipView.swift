@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct WebClipView: View {
     let item: ShortcutItem
@@ -234,7 +235,7 @@ struct WebClipView: View {
                 .foregroundStyle(.secondary)
                 .padding(.top, 2)
 
-            Text("部分 iOS 版本在本地安装时会忽略「全屏」这一项，图标依旧会正常加、正常打开网站。")
+            Text("部分 iOS 版本在本地安装时会忽略「全屏」这一项，图标依旧会正常添加、正常打开网站。")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
         }

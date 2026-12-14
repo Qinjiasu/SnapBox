@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ShortcutCardView: View {
     let item: ShortcutItem

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct CategoryChipsView: View {
     let items: [ShortcutItem]

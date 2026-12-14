@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ProPaywallView: View {
     @Environment(\.dismiss) private var dismiss
