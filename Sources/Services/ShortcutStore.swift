@@ -9,6 +9,12 @@ final class ShortcutStore: ObservableObject {
     private let defaults: UserDefaults
     private static let storageKey = "snapbox.shortcuts.v1"
     private static let seededKey = "snapbox.seeded.v1"
+    private static let catalogVersionKey = "snapbox.catalog.version"
+    private static let removedBuiltInsKey = "snapbox.removed.builtins.v1"
+
+    /// Bump this whenever the starter cards change in a shipped build: phones that already
+    /// hold the box then pick up a changed address, and get a newly added card once.
+    private static let catalogVersion = 2
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -16,7 +22,11 @@ final class ShortcutStore: ObservableObject {
         if !defaults.bool(forKey: Self.seededKey) {
             self.items = StarterCatalog.all
             defaults.set(true, forKey: Self.seededKey)
+            defaults.set(Self.catalogVersion, forKey: Self.catalogVersionKey)
             persist()
+        } else if defaults.integer(forKey: Self.catalogVersionKey) < Self.catalogVersion {
+            syncWithCatalog()
+            defaults.set(Self.catalogVersion, forKey: Self.catalogVersionKey)
         }
     }
 
@@ -49,23 +59,56 @@ final class ShortcutStore: ObservableObject {
     }
 
     func remove(id: UUID) {
+        if let removed = items.first(where: { $0.id == id }), removed.isBuiltIn {
+            var gone = removedBuiltInTitles()
+            gone.insert(removed.title)
+            defaults.set(Array(gone), forKey: Self.removedBuiltInsKey)
+        }
         items.removeAll { $0.id == id }
         persist()
     }
 
     /// Puts back any starter card the user deleted, keeping the existing ones untouched.
     func restoreRecommended() {
-        let existingURLs = Set(items.map { $0.urlString })
-        let missing = StarterCatalog.all.filter { !existingURLs.contains($0.urlString) }
+        let existingTitles = Set(items.filter(\.isBuiltIn).map(\.title))
+        let missing = StarterCatalog.all.filter { !existingTitles.contains($0.title) }
         guard !missing.isEmpty else { return }
         items.append(contentsOf: missing)
+        defaults.removeObject(forKey: Self.removedBuiltInsKey)
         persist()
     }
 
     /// Re-seeds everything, used by Settings › 恢复初始盒子.
     func resetToRecommended() {
         items = StarterCatalog.all
+        defaults.removeObject(forKey: Self.removedBuiltInsKey)
         persist()
+    }
+
+    // MARK: - Starter catalogue upkeep
+
+    /// Brings the built-in cards in line with the shipped catalogue: an address that changed
+    /// is refreshed in place, a starter card added since the last build appears once, and a
+    /// card the user renamed, recoloured or moved keeps all of that. A card the user deleted
+    /// or a custom card is left alone.
+    private func syncWithCatalog() {
+        let gone = removedBuiltInTitles()
+        for index in items.indices where items[index].isBuiltIn {
+            guard let latest = StarterCatalog.byTitle[items[index].title],
+                  !gone.contains(items[index].title),
+                  items[index].urlString != latest.urlString else { continue }
+            items[index].urlString = latest.urlString
+        }
+        let presentTitles = Set(items.filter(\.isBuiltIn).map(\.title))
+        for starter in StarterCatalog.all
+        where !presentTitles.contains(starter.title) && !gone.contains(starter.title) {
+            items.append(starter)
+        }
+        persist()
+    }
+
+    private func removedBuiltInTitles() -> Set<String> {
+        Set(defaults.stringArray(forKey: Self.removedBuiltInsKey) ?? [])
     }
 
     // MARK: - Storage

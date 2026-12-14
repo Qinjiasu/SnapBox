@@ -5,6 +5,11 @@ enum StarterCatalog {
 
     static let all: [ShortcutItem] = ai + web3 + tools + social + reading + finance
 
+    /// Same cards looked up by title, used when an installed box picks up a changed address.
+    static let byTitle: [String: ShortcutItem] = Dictionary(
+        all.map { ($0.title, $0) }, uniquingKeysWith: { first, _ in first }
+    )
+
     private static let ai: [ShortcutItem] = [
         ShortcutItem(title: "ChatGPT", urlString: "https://chatgpt.com",
                      category: .ai, symbolName: "bubble.left.and.bubble.right",
@@ -45,12 +50,36 @@ enum StarterCatalog {
         ShortcutItem(title: "Uniswap", urlString: "https://app.uniswap.org",
                      category: .web3, symbolName: "arrow.left.arrow.right",
                      colorHex: "#D64BA0", isBuiltIn: true),
-        ShortcutItem(title: "Coinbase", urlString: "https://www.coinbase.com",
+        // 以下是 QGG 的专属邀请位，打开即带他的返佣码。
+        ShortcutItem(title: "Coinbase", urlString: "https://advanced.coinbase.com/join/HQC2RJK",
                      category: .web3, symbolName: "bitcoinsign.circle",
                      colorHex: "#3C7BF0", isBuiltIn: true),
-        ShortcutItem(title: "OKX", urlString: "https://www.okx.com",
+        ShortcutItem(title: "OKX", urlString: "https://okx.com/join/GSKMCBPW",
                      category: .web3, symbolName: "circle.hexagongrid",
                      colorHex: "#1F2937", isBuiltIn: true),
+        ShortcutItem(title: "Binance",
+                     urlString: "https://www.bsmkweb.net/referral/earn-together/refer2earn-usdc/claim?hl=zh-CN&ref=GRO_28502_YGI8V&utm_source=referral_entrance",
+                     category: .web3, symbolName: "cube",
+                     colorHex: "#F08A24", isBuiltIn: true),
+        ShortcutItem(title: "Bybit", urlString: "https://www.bybit.com/invite?ref=WLWZOA3",
+                     category: .web3, symbolName: "wallet.pass",
+                     colorHex: "#1F2937", isBuiltIn: true),
+        ShortcutItem(title: "Bitget", urlString: "https://partner.bitget.store/bg/gsrxktec",
+                     category: .web3, symbolName: "hexagon",
+                     colorHex: "#22A6C4", isBuiltIn: true),
+        ShortcutItem(title: "Gate.io",
+                     urlString: "https://www.gate.com/zh-tw/referral/registry?ref=VLFHVVWKUW&ref_type=103&page=earnVoucher&utm_cmp=PEYEQdSb&source=referral_earn_voucher&share_type=h5&invite_code=VLFHVVWKUW&share_id=Sf_rv8Cmj8rIsgchBudtk",
+                     category: .web3, symbolName: "building.columns",
+                     colorHex: "#E4453A", isBuiltIn: true),
+        ShortcutItem(title: "MEXC", urlString: "https://s.mexc.com/referral/LIqwkIxppz",
+                     category: .web3, symbolName: "tag",
+                     colorHex: "#1FA971", isBuiltIn: true),
+        ShortcutItem(title: "OneKey", urlString: "https://onekey.so/r/V3KR8F",
+                     category: .web3, symbolName: "lock.shield",
+                     colorHex: "#7B57E0", isBuiltIn: true),
+        ShortcutItem(title: "烈日王城", urlString: "https://partner.tapegame.org/r/sj766j",
+                     category: .web3, symbolName: "gamecontroller",
+                     colorHex: "#F08A24", isBuiltIn: true),
         ShortcutItem(title: "Etherscan", urlString: "https://etherscan.io",
                      category: .web3, symbolName: "magnifyingglass",
                      colorHex: "#6B7280", isBuiltIn: true)
