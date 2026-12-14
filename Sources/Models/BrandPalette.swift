@@ -24,7 +24,15 @@ enum BrandPalette {
 
     static let fallbackHex = "#F08A24"
 
+    /// 免费版可用的配色数量，其余属于 Pro。
+    static let freeCount = 5
+
     static func color(for hex: String) -> BrandColor {
         all.first { $0.hex.caseInsensitiveCompare(hex) == .orderedSame } ?? all[0]
+    }
+
+    static func isFree(_ color: BrandColor) -> Bool {
+        guard let index = all.firstIndex(of: color) else { return true }
+        return index < freeCount
     }
 }

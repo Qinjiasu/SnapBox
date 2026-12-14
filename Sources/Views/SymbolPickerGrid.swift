@@ -5,6 +5,9 @@ struct SymbolPickerGrid: View {
     @Binding var selection: String
 
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var storeManager: StoreManager
+
+    @State private var showPaywall = false
 
     private let columns = [GridItem(.adaptive(minimum: 58), spacing: 10)]
 
@@ -13,9 +16,15 @@ struct SymbolPickerGrid: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(SymbolCatalog.all, id: \.self) { name in
+                        let locked = !storeManager.isPro && !SymbolCatalog.isFree(name)
+
                         Button {
-                            selection = name
-                            dismiss()
+                            if locked {
+                                showPaywall = true
+                            } else {
+                                selection = name
+                                dismiss()
+                            }
                         } label: {
                             VStack(spacing: 5) {
                                 Image(systemName: name)
@@ -35,6 +44,14 @@ struct SymbolPickerGrid: View {
                                           ? Color.orange.opacity(0.18)
                                           : Color(UIColor.tertiarySystemFill))
                             )
+                            .overlay(alignment: .topTrailing) {
+                                if locked {
+                                    Image(systemName: "lock.fill")
+                                        .font(.system(size: 7, weight: .bold))
+                                        .foregroundStyle(.orange)
+                                        .padding(5)
+                                }
+                            }
                         }
                         .buttonStyle(.plain)
                     }
@@ -48,6 +65,9 @@ struct SymbolPickerGrid: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("关闭") { dismiss() }
                 }
+            }
+            .sheet(isPresented: $showPaywall) {
+                ProPaywallView()
             }
         }
     }

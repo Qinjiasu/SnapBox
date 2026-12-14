@@ -17,4 +17,12 @@ enum SymbolCatalog {
         "cpu", "cloud", "terminal", "chevron.left.forwardslash.chevron.right",
         "star", "heart", "lightbulb", "person.2"
     ]
+
+    /// 免费版可用的图标数量，其余属于 Pro。
+    static let freeCount = 30
+
+    static func isFree(_ symbolName: String) -> Bool {
+        guard let index = all.firstIndex(of: symbolName) else { return true }
+        return index < freeCount
+    }
 }

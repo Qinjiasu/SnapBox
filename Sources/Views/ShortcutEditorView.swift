@@ -15,6 +15,7 @@ struct ShortcutEditorView: View {
     @State private var colorHex: String
     @State private var errorText: String? = nil
     @State private var showSymbolPicker = false
+    @State private var showPaywall = false
 
     init(target: EditorTarget) {
         self.target = target
@@ -72,6 +73,12 @@ struct ShortcutEditorView: View {
                     }
 
                     colorRow
+
+                    if !storeManager.isPro {
+                        Text("免费版含 \(BrandPalette.freeCount) 组配色与 \(SymbolCatalog.freeCount) 个图标，其余属于 Pro。")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 if let errorText {
@@ -103,6 +110,9 @@ struct ShortcutEditorView: View {
             }
             .sheet(isPresented: $showSymbolPicker) {
                 SymbolPickerGrid(selection: $symbolName)
+            }
+            .sheet(isPresented: $showPaywall) {
+                ProPaywallView()
             }
         }
     }
@@ -139,6 +149,8 @@ struct ShortcutEditorView: View {
     private var colorRow: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 38), spacing: 10)], spacing: 10) {
             ForEach(BrandPalette.all) { color in
+                let locked = !storeManager.isPro && !BrandPalette.isFree(color)
+
                 Circle()
                     .fill(Color(hex: color.hex))
                     .frame(width: 30, height: 30)
@@ -146,9 +158,23 @@ struct ShortcutEditorView: View {
                         Circle()
                             .strokeBorder(Color.primary.opacity(0.75), lineWidth: colorHex == color.hex ? 2 : 0)
                     )
+                    .overlay {
+                        if locked {
+                            Image(systemName: "lock.fill")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(.white)
+                                .shadow(color: .black.opacity(0.45), radius: 1)
+                        }
+                    }
                     .padding(3)
                     .contentShape(Circle())
-                    .onTapGesture { colorHex = color.hex }
+                    .onTapGesture {
+                        if locked {
+                            showPaywall = true
+                        } else {
+                            colorHex = color.hex
+                        }
+                    }
                     .accessibilityLabel(color.name)
             }
         }
