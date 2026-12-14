@@ -141,7 +141,7 @@ struct HomeView: View {
     private var quotaBar: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
-                Text("免费自定义 \(store.customCount)/\(ShortcutStore.freeCustomLimit)")
+                Text("免费自定义 \(store.customCount)/\(SnapBoxLimits.freeCustomLimit)")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -165,7 +165,7 @@ struct HomeView: View {
     }
 
     private var progress: CGFloat {
-        let limit = CGFloat(ShortcutStore.freeCustomLimit)
+        let limit = CGFloat(SnapBoxLimits.freeCustomLimit)
         guard limit > 0 else { return 0 }
         return min(CGFloat(store.customCount) / limit, 1)
     }

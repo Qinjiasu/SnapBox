@@ -98,7 +98,7 @@ struct SettingsView: View {
                 Spacer()
                 Text(storeManager.isPro
                      ? "\(store.customCount) · 不限"
-                     : "\(store.customCount) / \(ShortcutStore.freeCustomLimit)")
+                     : "\(store.customCount) / \(SnapBoxLimits.freeCustomLimit)")
                     .foregroundStyle(.secondary)
             }
 

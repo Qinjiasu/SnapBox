@@ -91,7 +91,7 @@ struct ShortcutEditorView: View {
 
                 if storeManager.isPro == false && target.isNew {
                     Section {
-                        Text("免费版可保存 \(ShortcutStore.freeCustomLimit) 个自定义轻应用，当前已用 \(store.customCount) 个。")
+                        Text("免费版可保存 \(SnapBoxLimits.freeCustomLimit) 个自定义轻应用，当前已用 \(store.customCount) 个。")
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                     }
@@ -201,7 +201,7 @@ struct ShortcutEditorView: View {
             store.update(existing)
         } else {
             if !store.canAdd(isPro: storeManager.isPro) {
-                errorText = "免费版最多保存 \(ShortcutStore.freeCustomLimit) 个自定义轻应用，解锁 Pro 后不限数量。"
+                errorText = "免费版最多保存 \(SnapBoxLimits.freeCustomLimit) 个自定义轻应用，解锁 Pro 后不限数量。"
                 return
             }
             let item = ShortcutItem(title: cleanTitle,

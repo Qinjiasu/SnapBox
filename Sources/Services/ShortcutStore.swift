@@ -4,8 +4,6 @@ import Combine
 /// Persists the box on the device. Nothing leaves the phone.
 @MainActor
 final class ShortcutStore: ObservableObject {
-    static let freeCustomLimit = 5
-
     @Published private(set) var items: [ShortcutItem] = []
 
     private let defaults: UserDefaults
@@ -26,7 +24,7 @@ final class ShortcutStore: ObservableObject {
 
     var customItems: [ShortcutItem] { items.filter { !$0.isBuiltIn } }
     var customCount: Int { customItems.count }
-    var isAtFreeLimit: Bool { customCount >= Self.freeCustomLimit }
+    var isAtFreeLimit: Bool { customCount >= SnapBoxLimits.freeCustomLimit }
 
     func shortcuts(in category: ShortcutCategory?) -> [ShortcutItem] {
         guard let category else { return items }
@@ -34,7 +32,7 @@ final class ShortcutStore: ObservableObject {
     }
 
     func canAdd(isPro: Bool) -> Bool {
-        isPro || customCount < Self.freeCustomLimit
+        isPro || customCount < SnapBoxLimits.freeCustomLimit
     }
 
     // MARK: - Writes
@@ -84,4 +82,9 @@ final class ShortcutStore: ObservableObject {
         }
         return decoded
     }
+}
+
+/// 免费额度的唯一出处，放在 MainActor 之外，界面层随处可取。
+enum SnapBoxLimits {
+    static let freeCustomLimit = 5
 }
