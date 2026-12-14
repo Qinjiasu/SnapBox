@@ -42,7 +42,7 @@ struct ProPaywallView: View {
                     featureRow(icon: "doc.badge.gearshape",
                                title: "桌面图标导出",
                                detail: "本机生成 .mobileconfig，主屏图标由你定")
-                    featureRow(icon: "person.2.badge.key",
+                    featureRow(icon: "person.2",
                                title: "支持家人共享",
                                detail: "一次购买，同一个家庭组都能用")
                 }

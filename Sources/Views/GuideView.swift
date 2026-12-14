@@ -77,7 +77,7 @@ struct GuideView: View {
     private var webClipCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Image(systemName: "doc.badge.gearshape")
+                Image(systemName: "doc.text")
                     .font(.system(size: 12))
                 Text("方式二 · 生成 .mobileconfig 图标")
                     .font(.system(size: 13, weight: .bold))
