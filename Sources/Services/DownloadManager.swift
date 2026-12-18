@@ -57,8 +57,9 @@ final class DownloadManager: ObservableObject {
                               startedAt: Date())
         jobs.append(job)
 
-        let task = Task { [weak self] in
-            await self?.run(jobID: id, url: url, title: cleanTitle, kind: kind, isHLS: isHLS)
+        let task = Task<Void, Never> { [weak self] in
+            guard let self else { return }
+            await self.run(jobID: id, url: url, title: cleanTitle, kind: kind, isHLS: isHLS)
         }
         tasks[id] = task
         return id
