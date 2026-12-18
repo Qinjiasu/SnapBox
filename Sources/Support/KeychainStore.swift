@@ -32,15 +32,15 @@ final class KeychainStore {
 
     func set(_ data: Data, for key: String) {
         let query = baseQuery(for: key)
-        let attributes: [String: Any] = [
-            kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        let valueAttributes: [String: Any] = [
+            kSecValueData as String: data
         ]
 
-        let status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
+        let status = SecItemUpdate(query as CFDictionary, valueAttributes as CFDictionary)
         if status == errSecItemNotFound {
             var add = query
-            add.merge(attributes) { _, new in new }
+            add[kSecValueData as String] = data
+            add[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
             SecItemAdd(add as CFDictionary, nil)
         }
     }
