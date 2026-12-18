@@ -14,13 +14,13 @@ enum ShortcutCategory: String, CaseIterable, Codable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .ai: return "AI 工具"
+        case .ai: return L10n.t("AI 工具")
         case .web3: return "Web3"
-        case .tools: return "效率工具"
-        case .social: return "社交资讯"
-        case .reading: return "阅读"
-        case .finance: return "金融行情"
-        case .custom: return "自定义"
+        case .tools: return L10n.t("效率工具")
+        case .social: return L10n.t("社交资讯")
+        case .reading: return L10n.t("阅读")
+        case .finance: return L10n.t("金融行情")
+        case .custom: return L10n.t("自定义")
         }
     }
 

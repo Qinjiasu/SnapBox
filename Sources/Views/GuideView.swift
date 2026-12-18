@@ -19,6 +19,11 @@ struct GuideView: View {
             }
             .background(Color(UIColor.systemGroupedBackground))
             .navigationTitle("桌面图标")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ThemeToggleButton(size: 30)
+                }
+            }
         }
     }
 
@@ -106,7 +111,7 @@ struct GuideView: View {
             .buttonStyle(.plain)
 
             if !storeManager.isPro {
-                Text("该导出功能属于 Pro（一次买断 \(storeManager.displayPrice)）；免费版仍可用方式一。")
+                Text(L10n.f("该导出功能属于 Pro（一次买断 %@）；免费版仍可用方式一。", storeManager.displayPrice))
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
@@ -137,7 +142,7 @@ struct GuideView: View {
         )
     }
 
-    private func stepRow(number: Int, title: String, detail: String) -> some View {
+    private func stepRow(number: Int, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 11) {
             Text("\(number)")
                 .font(.system(size: 11, weight: .bold))
@@ -156,7 +161,7 @@ struct GuideView: View {
         }
     }
 
-    private func tip(_ text: String) -> some View {
+    private func tip(_ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Circle()
                 .fill(Color.orange.opacity(0.5))

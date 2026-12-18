@@ -1,0 +1,4 @@
+/* SnapBox — 简体中文 Info.plist 文案 */
+"CFBundleDisplayName" = "SnapBox";
+"NSFaceIDUsageDescription" = "SnapBox 使用面容 ID 来解锁你的隐私空间，面容数据由系统处理，不会上传。";
+"NSPhotoLibraryAddUsageDescription" = "SnapBox 只在你点「保存到相册」时，把已下载的媒体写入照片图库。";

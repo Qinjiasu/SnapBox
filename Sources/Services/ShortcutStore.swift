@@ -130,4 +130,6 @@ final class ShortcutStore: ObservableObject {
 /// 免费额度的唯一出处，放在 MainActor 之外，界面层随处可取。
 enum SnapBoxLimits {
     static let freeCustomLimit = 5
+    /// 免费版离线文件库名额，Pro 不限。
+    static let freeOfflineLimit = 3
 }

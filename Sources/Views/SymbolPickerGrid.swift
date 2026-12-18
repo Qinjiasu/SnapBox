@@ -68,6 +68,7 @@ struct SymbolPickerGrid: View {
             }
             .sheet(isPresented: $showPaywall) {
                 ProPaywallView()
+                    .appAppearance()
             }
         }
     }

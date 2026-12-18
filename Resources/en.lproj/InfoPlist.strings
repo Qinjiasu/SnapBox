@@ -1,0 +1,4 @@
+/* SnapBox — English Info.plist text */
+"CFBundleDisplayName" = "SnapBox";
+"NSFaceIDUsageDescription" = "SnapBox uses Face ID to unlock your private space. Face data is handled by iOS and never leaves this iPhone.";
+"NSPhotoLibraryAddUsageDescription" = "SnapBox only writes a downloaded file to your photo library when you tap Save to Photos.";

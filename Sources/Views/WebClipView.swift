@@ -49,9 +49,11 @@ struct WebClipView: View {
             .sheet(item: $sharePayload) { payload in
                 ShareSheet(url: payload.url)
                     .presentationDetents([.medium, .large])
+                    .appAppearance()
             }
             .sheet(isPresented: $showPaywall) {
                 ProPaywallView()
+                    .appAppearance()
             }
             .alert("生成失败", isPresented: errorBinding) {
                 Button("好", role: .cancel) { }
@@ -197,7 +199,7 @@ struct WebClipView: View {
             }
             .foregroundStyle(.orange)
 
-            Text("本地生成 .mobileconfig 桌面图标是 Pro 功能，一次买断 \(storeManager.displayPrice)。")
+            Text(L10n.f("本地生成 .mobileconfig 桌面图标是 Pro 功能，一次买断 %@。", storeManager.displayPrice))
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
 
@@ -247,7 +249,7 @@ struct WebClipView: View {
         )
     }
 
-    private func step(number: Int, text: String) -> some View {
+    private func step(number: Int, text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Text("\(number)")
                 .font(.system(size: 10, weight: .bold))
@@ -266,7 +268,7 @@ struct WebClipView: View {
         HStack(spacing: 8) {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(.green)
-            Text("已生成 SnapBox-\(label).mobileconfig，可从分享面板再次发送。")
+            Text(L10n.f("已生成 SnapBox-%@.mobileconfig，可从分享面板再次发送。", label))
                 .font(.system(size: 11.5))
                 .foregroundStyle(.secondary)
         }
@@ -283,7 +285,7 @@ struct WebClipView: View {
 
     private func prepare() {
         guard let url = item.resolvedURL else {
-            errorText = "这个轻应用的链接打不开，请先回到盒子编辑网址。"
+            errorText = L10n.t("这个轻应用的链接打不开，请先回到盒子编辑网址。")
             return
         }
         do {

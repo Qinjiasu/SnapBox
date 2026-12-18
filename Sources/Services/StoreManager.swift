@@ -29,7 +29,7 @@ final class StoreManager: ObservableObject {
             let products = try await Product.products(for: [Self.proLifetimeProductID])
             proProduct = products.first(where: { $0.id == Self.proLifetimeProductID })
         } catch {
-            errorMessage = "加载内购商品失败：\(error.localizedDescription)"
+            errorMessage = L10n.f("加载内购商品失败：%@", error.localizedDescription)
         }
     }
 
@@ -42,7 +42,7 @@ final class StoreManager: ObservableObject {
             await loadProducts()
         }
         guard let product = proProduct else {
-            errorMessage = "未能找到终身版商品信息，请稍后再试"
+            errorMessage = L10n.t("未能找到终身版商品信息，请稍后再试")
             return false
         }
         isPurchasing = true
@@ -60,13 +60,13 @@ final class StoreManager: ObservableObject {
             case .userCancelled:
                 return false
             case .pending:
-                errorMessage = "购买正在等待确认，稍后会自动解锁"
+                errorMessage = L10n.t("购买正在等待确认，稍后会自动解锁")
                 return false
             @unknown default:
                 return false
             }
         } catch {
-            errorMessage = "购买失败：\(error.localizedDescription)"
+            errorMessage = L10n.f("购买失败：%@", error.localizedDescription)
             return false
         }
     }
@@ -78,7 +78,7 @@ final class StoreManager: ObservableObject {
             try await AppStore.sync()
             await updatePurchasedStatus()
         } catch {
-            errorMessage = "恢复购买失败：\(error.localizedDescription)"
+            errorMessage = L10n.f("恢复购买失败：%@", error.localizedDescription)
         }
     }
 

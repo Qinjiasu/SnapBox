@@ -7,9 +7,9 @@ enum WebClipError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .emptyLabel: return "请先填写图标名称"
-        case .invalidURL: return "链接格式不正确，请用 https:// 开头的完整网址"
-        case .writeFailed: return "生成描述文件失败，请重试"
+        case .emptyLabel: return L10n.t("请先填写图标名称")
+        case .invalidURL: return L10n.t("链接格式不正确，请用 https:// 开头的完整网址")
+        case .writeFailed: return L10n.t("生成描述文件失败，请重试")
         }
     }
 }

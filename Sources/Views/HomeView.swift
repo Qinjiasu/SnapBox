@@ -30,7 +30,8 @@ struct HomeView: View {
             .navigationTitle("SnapBox")
             .searchable(text: $searchText, prompt: "搜索名称或网址")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    ThemeToggleButton(size: 30)
                     Button {
                         beginAdding()
                     } label: {
@@ -42,16 +43,20 @@ struct HomeView: View {
             }
             .sheet(item: $editorTarget) { target in
                 ShortcutEditorView(target: target)
+                    .appAppearance()
             }
             .sheet(item: $safariTarget) { target in
                 SafariView(url: target.url)
                     .ignoresSafeArea()
+                    .appAppearance()
             }
             .sheet(item: $webClipItem) { item in
                 WebClipView(item: item)
+                    .appAppearance()
             }
             .sheet(isPresented: $showPaywall) {
                 ProPaywallView()
+                    .appAppearance()
             }
             .alert("删除这个轻应用？",
                    isPresented: deleteBinding,
@@ -61,7 +66,7 @@ struct HomeView: View {
                 }
                 Button("取消", role: .cancel) { }
             } message: { item in
-                Text("「\(item.title)」会从盒子里移除，之后可以在设置里恢复推荐应用。")
+                Text(L10n.f("「%@」会从盒子里移除，之后可以在设置里恢复推荐应用。", item.title))
             }
         }
     }
@@ -85,9 +90,9 @@ struct HomeView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("我的轻应用盒")
+                    Text(L10n.t("我的轻应用盒"))
                         .font(.system(size: 16, weight: .bold))
-                    Text("\(store.items.count) 个网站 · 打开即用，不驻后台")
+                    Text(L10n.f("%lld 个网站 · 打开即用，不驻后台", store.items.count))
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                 }
@@ -114,7 +119,7 @@ struct HomeView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "crown.fill")
                                 .font(.system(size: 11))
-                            Text("\(storeManager.displayPrice) 解锁终身 Pro")
+                            Text(L10n.f("%@ 解锁终身 Pro", storeManager.displayPrice))
                                 .font(.system(size: 12, weight: .semibold))
                         }
                         .padding(.horizontal, 12)
@@ -141,7 +146,7 @@ struct HomeView: View {
     private var quotaBar: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
-                Text("免费自定义 \(store.customCount)/\(SnapBoxLimits.freeCustomLimit)")
+                Text(L10n.f("免费自定义 %lld/%lld", store.customCount, SnapBoxLimits.freeCustomLimit))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(.secondary)
                 Spacer()

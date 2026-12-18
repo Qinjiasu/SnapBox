@@ -75,7 +75,7 @@ struct ShortcutEditorView: View {
                     colorRow
 
                     if !storeManager.isPro {
-                        Text("免费版含 \(BrandPalette.freeCount) 组配色与 \(SymbolCatalog.freeCount) 个图标，其余属于 Pro。")
+                        Text(L10n.f("免费版含 %lld 组配色与 %lld 个图标，其余属于 Pro。", BrandPalette.freeCount, SymbolCatalog.freeCount))
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                     }
@@ -91,7 +91,7 @@ struct ShortcutEditorView: View {
 
                 if storeManager.isPro == false && target.isNew {
                     Section {
-                        Text("免费版可保存 \(SnapBoxLimits.freeCustomLimit) 个自定义轻应用，当前已用 \(store.customCount) 个。")
+                        Text(L10n.f("免费版可保存 %lld 个自定义轻应用，当前已用 %lld 个。", SnapBoxLimits.freeCustomLimit, store.customCount))
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                     }
@@ -110,9 +110,11 @@ struct ShortcutEditorView: View {
             }
             .sheet(isPresented: $showSymbolPicker) {
                 SymbolPickerGrid(selection: $symbolName)
+                    .appAppearance()
             }
             .sheet(isPresented: $showPaywall) {
                 ProPaywallView()
+                    .appAppearance()
             }
         }
     }
@@ -133,9 +135,9 @@ struct ShortcutEditorView: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(title.isEmpty ? "未命名轻应用" : title)
+                Text(title.isEmpty ? L10n.t("未命名轻应用") : title)
                     .font(.system(size: 14, weight: .semibold))
-                Text(ShortcutItem.normalizedURL(from: urlText)?.host ?? "网址还没填好")
+                Text(ShortcutItem.normalizedURL(from: urlText)?.host ?? L10n.t("网址还没填好"))
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -175,7 +177,7 @@ struct ShortcutEditorView: View {
                             colorHex = color.hex
                         }
                     }
-                    .accessibilityLabel(color.name)
+                    .accessibilityLabel(L10n.t(color.name))
             }
         }
         .padding(.vertical, 2)
@@ -184,11 +186,11 @@ struct ShortcutEditorView: View {
     private func save() {
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanTitle.isEmpty else {
-            errorText = "请先填写名称"
+            errorText = L10n.t("请先填写名称")
             return
         }
         guard let url = ShortcutItem.normalizedURL(from: urlText) else {
-            errorText = "网址看起来不对，试试 example.com 或 https://example.com"
+            errorText = L10n.t("网址看起来不对，试试 example.com 或 https://example.com")
             return
         }
 
@@ -201,7 +203,7 @@ struct ShortcutEditorView: View {
             store.update(existing)
         } else {
             if !store.canAdd(isPro: storeManager.isPro) {
-                errorText = "免费版最多保存 \(SnapBoxLimits.freeCustomLimit) 个自定义轻应用，解锁 Pro 后不限数量。"
+                errorText = L10n.f("免费版最多保存 %lld 个自定义轻应用，解锁 Pro 后不限数量。", SnapBoxLimits.freeCustomLimit)
                 return
             }
             let item = ShortcutItem(title: cleanTitle,

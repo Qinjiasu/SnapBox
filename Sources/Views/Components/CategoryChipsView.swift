@@ -8,7 +8,7 @@ struct CategoryChipsView: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(title: "全部",
+                chip(title: L10n.t("全部"),
                      count: items.count,
                      isSelected: selection == nil) {
                     selection = nil
