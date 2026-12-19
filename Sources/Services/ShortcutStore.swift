@@ -14,11 +14,21 @@ final class ShortcutStore: ObservableObject {
 
     /// Bump this whenever the starter cards change in a shipped build: phones that already
     /// hold the box then pick up a changed address, and get a newly added card once.
-    private static let catalogVersion = 2
+    private static let catalogVersion = 3
+
+    /// Starter-card addresses that shipped in earlier builds and no longer open the right
+    /// page. Checked on every launch so an over-the-air update fixes the card even when the
+    /// catalogue version had already been recorded on the phone.
+    private static let legacyAddressFixes: [(title: String, legacy: String, current: String)] = [
+        ("三观计算器", "https://qinjiasu.github.io/ValuesCalc", "https://qinjiasu.github.io/ValuesCalc/calc.html")
+    ]
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         self.items = Self.load(from: defaults)
+        if Self.applyLegacyAddressFixes(to: &self.items) {
+            persist()
+        }
         if !defaults.bool(forKey: Self.seededKey) {
             self.items = StarterCatalog.all
             defaults.set(true, forKey: Self.seededKey)
@@ -86,6 +96,27 @@ final class ShortcutStore: ObservableObject {
     }
 
     // MARK: - Starter catalogue upkeep
+
+    /// Swaps a starter card's outdated address for the current one. Returns true when
+    /// anything changed, so the store can persist the fix straight away.
+    private static func applyLegacyAddressFixes(to items: inout [ShortcutItem]) -> Bool {
+        var changed = false
+        let slashes = CharacterSet(charactersIn: "/")
+        for index in items.indices where items[index].isBuiltIn {
+            for fix in legacyAddressFixes where items[index].title == fix.title {
+                let trimmed = items[index].urlString
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                    .trimmingCharacters(in: slashes)
+                let legacy = fix.legacy.trimmingCharacters(in: .whitespacesAndNewlines)
+                    .trimmingCharacters(in: slashes)
+                if trimmed == legacy && items[index].urlString != fix.current {
+                    items[index].urlString = fix.current
+                    changed = true
+                }
+            }
+        }
+        return changed
+    }
 
     /// Brings the built-in cards in line with the shipped catalogue: an address that changed
     /// is refreshed in place, a starter card added since the last build appears once, and a

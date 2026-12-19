@@ -86,7 +86,7 @@ enum StarterCatalog {
     ]
 
     private static let tools: [ShortcutItem] = [
-        ShortcutItem(title: "三观计算器", urlString: "https://qinjiasu.github.io/ValuesCalc/",
+        ShortcutItem(title: "三观计算器", urlString: "https://qinjiasu.github.io/ValuesCalc/calc.html",
                      category: .tools, symbolName: "dollarsign.circle",
                      colorHex: "#F08A24", isBuiltIn: true),
         ShortcutItem(title: "Google 翻译", urlString: "https://translate.google.com",

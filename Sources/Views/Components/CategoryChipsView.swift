@@ -40,14 +40,16 @@ struct CategoryChipsView: View {
                     .font(.system(size: 13, weight: .semibold))
                 Text("\(count)")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(isSelected ? Color.white.opacity(0.65) : Color.secondary)
+                    .foregroundStyle(isSelected ? Color.white.opacity(0.75) : Color.secondary)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
             .foregroundStyle(isSelected ? Color.white : Color.primary)
             .background(
                 Capsule(style: .continuous)
-                    .fill(isSelected ? Color.primary : Color(UIColor.secondarySystemGroupedBackground))
+                    // Fixed orange in both schemes, matching the offline library chips.
+                    // (Color.primary turns white in dark mode → white-on-white text.)
+                    .fill(isSelected ? Color.orange : Color(UIColor.secondarySystemGroupedBackground))
             )
             .overlay(
                 Capsule(style: .continuous)
